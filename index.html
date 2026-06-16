@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans - Bot Hosting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #050505;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            padding: 30px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.03);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ff88;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.12), 0 0 100px rgba(0, 255, 136, 0.04);
+        }
+
+        .pricing-card.featured {
+            border: 1px solid #222;
+            background: #0d0d0d;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.02);
+        }
+
+        .pricing-card.featured:hover {
+            border-color: #00ff88;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.12), 0 0 100px rgba(0, 255, 136, 0.04);
+        }
+
+        .pricing-card.free-plan {
+            transform: scale(0.92);
+            opacity: 0.6;
+            border: 1px solid #111;
+            background: #060606;
+            max-width: 310px;
+        }
+
+        .pricing-card.free-plan:hover {
+            transform: scale(0.92) translateY(-6px);
+            opacity: 0.75;
+            border-color: #00ff88;
+        }
+
+        .glow-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.3), 0 0 20px rgba(0, 255, 136, 0.2), 0 0 30px rgba(0, 255, 136, 0.1);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(0, 255, 136, 0.6), 0 0 40px rgba(0, 255, 136, 0.4), 0 0 60px rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        .pricing-card.free-plan .glow-text {
+            font-size: 1rem;
+            color: #444;
+            animation: glow-dim 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow-dim {
+            from {
+                text-shadow: 0 0 5px rgba(0, 255, 136, 0.1), 0 0 10px rgba(0, 255, 136, 0.05);
+            }
+            to {
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.2), 0 0 20px rgba(0, 255, 136, 0.1);
+            }
+        }
+
+        .plan-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #888;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 200;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: -2px;
+        }
+
+        .price span {
+            font-size: 0.85rem;
+            color: #444;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 25px;
+            height: 1px;
+            background: #222;
+            margin: 15px auto;
+        }
+
+        .features {
+            list-style: none;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .features li {
+            padding: 6px 0;
+            border-bottom: 1px solid #111;
+            color: #666;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            width: 100%;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            animation: btn-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes btn-glow {
+            from {
+                box-shadow: 0 0 5px rgba(0, 255, 136, 0.2), 0 0 10px rgba(0, 255, 136, 0.1), inset 0 0 5px rgba(0, 255, 136, 0.05);
+            }
+            to {
+                box-shadow: 0 0 15px rgba(0, 255, 136, 0.4), 0 0 30px rgba(0, 255, 136, 0.2), inset 0 0 10px rgba(0, 255, 136, 0.1);
+            }
+        }
+
+        .btn:hover {
+            background: #00ff88;
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6), 0 0 60px rgba(0, 255, 136, 0.3);
+            transform: scale(1.02);
+            animation: none;
+        }
+
+        .btn-free {
+            border-color: #00ff88;
+            color: #00ff88;
+            animation: btn-glow-free 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes btn-glow-free {
+            from {
+                box-shadow: 0 0 3px rgba(0, 255, 136, 0.1), 0 0 6px rgba(0, 255, 136, 0.05);
+            }
+            to {
+                box-shadow: 0 0 8px rgba(0, 255, 136, 0.2), 0 0 15px rgba(0, 255, 136, 0.1);
+            }
+        }
+
+        .btn-free:hover {
+            background: #00ff88;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.2);
+            animation: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-container {
+                flex-direction: column;
+            }
+
+            .pricing-card {
+                max-width: 320px;
+            }
+
+            .pricing-card.free-plan {
+                transform: scale(1);
+                max-width: 320px;
+            }
+
+            .pricing-card.free-plan:hover {
+                transform: scale(1) translateY(-6px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Choose Your Plan</h1>
+        <p>Simple pricing for powerful bots</p>
+    </div>
+
+    <div class="pricing-container">
+        <div class="pricing-card free-plan">
+            <div class="glow-text">Claim Free Hosting</div>
+            <div class="plan-name">Guest</div>
+            <div class="price">$0<span>/mo</span></div>
+            <div class="divider"></div>
+            <ul class="features">
+                <li>Community Support</li>
+                <li>256 MB RAM</li>
+                <li>2 Bots</li>
+                <li>200 MB Storage</li>
+            </ul>
+            <a href="https://web-production-23946.up.railway.app" target="_blank" class="btn btn-free">Activate Free</a>
+        </div>
+
+        <div class="pricing-card featured">
+            <div class="glow-text">Upgrade Now</div>
+            <div class="plan-name">Starter</div>
+            <div class="price">$5<span>/mo</span></div>
+            <div class="divider"></div>
+            <ul class="features">
+                <li>Standard Support</li>
+                <li>512 MB RAM</li>
+                <li>5 Bots</li>
+                <li>500 MB Storage</li>
+            </ul>
+            <a href="https://t.me/asd_army_1" target="_blank" class="btn">Buy $5</a>
+        </div>
+    </div>
+
+</body>
+</html>
